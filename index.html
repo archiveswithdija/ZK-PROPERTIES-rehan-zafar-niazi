@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZK Rehan Properties — Doha, Qatar</title>
+<meta name="description" content="ZK Rehan Properties — your trusted real estate partner in Qatar. Apartments, villas, rooms, staff accommodation, and commercial spaces in Doha & surrounding areas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#211710;
+    --maroon:#8A1538;
+    --maroon-deep:#5E0E26;
+    --sand:#EFE6D2;
+    --sand-card:#E3D6B8;
+    --paper:#FAF6EC;
+    --brass:#A6822C;
+    --line: rgba(33,23,16,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .mono{font-family:'IBM Plex Mono', monospace; letter-spacing:0.06em;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.15rem;
+    text-decoration:none; color:var(--ink);
+  }
+  .brand .flag{font-size:1.1rem;}
+  .topbar nav a{
+    text-decoration:none; font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--ink); opacity:0.72; margin-left:26px;
+  }
+  .topbar nav a:hover{opacity:1; color:var(--maroon);}
+  .topbar nav{display:none;}
+  @media(min-width:720px){.topbar nav{display:block;}}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:76px 0 64px;
+    overflow:hidden;
+  }
+  .hero-pattern{
+    position:absolute; top:-40px; right:-60px; width:420px; height:420px;
+    opacity:0.14; pointer-events:none;
+  }
+  .eyebrow{
+    font-size:0.74rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--maroon); font-weight:600; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:26px; height:2px; background:var(--maroon); display:inline-block;}
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size:clamp(2.4rem, 6vw, 4.4rem);
+    line-height:1.02;
+    margin:0 0 22px;
+    max-width:11ch;
+  }
+  h1 em{font-style:italic; font-weight:500; color:var(--maroon);}
+  .hero-sub{
+    font-size:1.08rem; line-height:1.6; max-width:46ch;
+    color:var(--ink); opacity:0.82; margin:0 0 34px;
+  }
+  .cta-row{display:flex; flex-wrap:wrap; gap:14px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:14px 24px; border-radius:2px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.82rem;
+    letter-spacing:0.04em; text-decoration:none;
+    border:1px solid transparent; transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary{background:var(--maroon); color:var(--paper);}
+  .btn-primary:hover{background:var(--maroon-deep); transform:translateY(-1px);}
+  .btn-ghost{border-color:var(--ink); color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper); transform:translateY(-1px);}
+
+  /* ---------- Directory board (signature) ---------- */
+  .board-section{padding:10px 0 70px;}
+  .board-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom:18px; flex-wrap:wrap; gap:8px;
+  }
+  .board-title{
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.5rem; margin:0;
+  }
+  .board-note{font-size:0.72rem; opacity:0.6; text-transform:uppercase; letter-spacing:0.1em;}
+  .board{
+    background:var(--paper);
+    border:1px solid var(--line);
+    box-shadow: 0 1px 0 var(--brass);
+  }
+  .board-row{
+    display:grid;
+    grid-template-columns:56px 1fr 90px;
+    align-items:center;
+    padding:19px 22px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    transition:background 0.15s ease;
+  }
+  .board-row:last-child{border-bottom:none;}
+  .board-row:hover{background:var(--sand-card);}
+  .board-row:hover .board-bar{transform:scaleY(1);}
+  .board-bar{
+    position:absolute; left:0; top:8px; bottom:8px; width:3px;
+    background:var(--maroon); transform:scaleY(0); transform-origin:center;
+    transition:transform 0.18s ease;
+  }
+  .board-icon{font-size:1.3rem;}
+  .board-name{font-family:'Fraunces', serif; font-weight:600; font-size:1.08rem;}
+  .board-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.68rem;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--brass);
+    text-align:right;
+  }
+
+  /* ---------- Trust strip ---------- */
+  .trust{
+    padding:54px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .trust-grid{
+    display:grid; grid-template-columns:1fr; gap:0;
+  }
+  @media(min-width:720px){.trust-grid{grid-template-columns:repeat(3,1fr);}}
+  .trust-item{
+    padding:18px 24px;
+    border-left:2px solid var(--brass);
+  }
+  @media(min-width:720px){
+    .trust-item{border-left:2px solid var(--brass);}
+    .trust-item:first-child{padding-left:0;}
+  }
+  .trust-item + .trust-item{margin-top:14px;}
+  @media(min-width:720px){.trust-item + .trust-item{margin-top:0;}}
+  .trust-num{font-family:'IBM Plex Mono', monospace; font-size:0.7rem; color:var(--maroon); margin-bottom:6px; letter-spacing:0.08em;}
+  .trust-item h3{font-family:'Fraunces', serif; font-size:1.15rem; margin:0 0 6px; font-weight:600;}
+  .trust-item p{margin:0; font-size:0.92rem; opacity:0.75; line-height:1.5;}
+
+  /* ---------- Area / skyline ---------- */
+  .area{
+    padding:70px 0;
+    display:grid; gap:36px;
+  }
+  @media(min-width:800px){.area{grid-template-columns:1.1fr 1fr; align-items:center;}}
+  .area h2{
+    font-family:'Fraunces', serif; font-weight:700; font-size:2rem; margin:0 0 16px;
+  }
+  .area p{font-size:1rem; line-height:1.7; opacity:0.82; max-width:44ch;}
+  .skyline{width:100%; height:auto;}
+
+  /* ---------- Contact / footer ---------- */
+  .contact{
+    background:var(--ink); color:var(--paper);
+    padding:70px 0 44px;
+  }
+  .contact-inner{
+    display:flex; flex-direction:column; align-items:flex-start; gap:26px;
+  }
+  .contact .eyebrow{color:var(--brass);}
+  .contact .eyebrow::before{background:var(--brass);}
+  .contact h2{
+    font-family:'Fraunces', serif; font-weight:700;
+    font-size:clamp(1.8rem, 4vw, 2.6rem); margin:0; max-width:16ch;
+  }
+  .phone-plate{
+    display:inline-flex; align-items:center; gap:14px;
+    background:var(--paper); color:var(--ink);
+    padding:16px 22px; margin-top:6px;
+  }
+  .phone-plate .who{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; opacity:0.6; letter-spacing:0.06em;}
+  .phone-plate .num{font-family:'Fraunces', serif; font-weight:700; font-size:1.3rem;}
+  .contact .cta-row .btn-ghost{border-color:var(--paper); color:var(--paper);}
+  .contact .cta-row .btn-ghost:hover{background:var(--paper); color:var(--ink);}
+  .foot-line{
+    margin-top:50px; padding-top:24px; border-top:1px solid rgba(250,246,236,0.16);
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.7rem; opacity:0.55;
+    width:100%;
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar wrap">
+    <a href="#top" class="brand"><span class="flag">🏡</span> ZK Rehan Properties</a>
+    <nav>
+      <a href="#board">Properties</a>
+      <a href="#area">Areas</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <svg class="hero-pattern" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#8A1538" stroke-width="1" fill="none">
+        <path d="M0 40 L40 0 L80 40 L40 80 Z"/>
+        <path d="M40 80 L80 40 L120 80 L80 120 Z"/>
+        <path d="M80 40 L120 0 L160 40 L120 80 Z"/>
+        <path d="M80 120 L120 80 L160 120 L120 160 Z"/>
+        <path d="M120 80 L160 40 L200 80 L160 120 Z"/>
+        <path d="M0 120 L40 80 L80 120 L40 160 Z"/>
+        <path d="M40 160 L80 120 L120 160 L80 200 Z"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <div class="eyebrow">Doha, Qatar</div>
+      <h1>Find your place<br>in <em>Doha.</em></h1>
+      <p class="hero-sub">ZK Rehan Properties is your trusted real estate partner in Qatar — apartments, villas, rooms, staff accommodation, and commercial spaces across Doha &amp; surrounding areas.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/97477768907" target="_blank" rel="noopener">WhatsApp Mr. Rehan — 7776 8907</a>
+        <a class="btn btn-ghost" href="tel:+97477768907">Call Now</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="board-section wrap" id="board">
+    <div class="board-head">
+      <h2 class="board-title">What we handle</h2>
+      <span class="board-note mono">Residential &amp; Commercial</span>
+    </div>
+    <div class="board">
+      <div class="board-row">
+        <span class="board-bar"></span>
+        <span class="board-icon">🏠</span>
+        <span class="board-name">Apartments</span>
+        <span class="board-tag">Residential</span>
+      </div>
+      <div class="board-row">
+        <span class="board-bar"></span>
+        <span class="board-icon">🏠</span>
+        <span class="board-name">Villas</span>
+        <span class="board-tag">Residential</span>
+      </div>
+      <div class="board-row">
+        <span class="board-bar"></span>
+        <span class="board-icon">🏠</span>
+        <span class="board-name">Rooms</span>
+        <span class="board-tag">Residential</span>
+      </div>
+      <div class="board-row">
+        <span class="board-bar"></span>
+        <span class="board-icon">🏠</span>
+        <span class="board-name">Staff Accommodation</span>
+        <span class="board-tag">Residential</span>
+      </div>
+      <div class="board-row">
+        <span class="board-bar"></span>
+        <span class="board-icon">🏢</span>
+        <span class="board-name">Commercial Shops</span>
+        <span class="board-tag">Commercial</span>
+      </div>
+      <div class="board-row">
+        <span class="board-bar"></span>
+        <span class="board-icon">🏢</span>
+        <span class="board-name">Offices</span>
+        <span class="board-tag">Commercial</span>
+      </div>
+      <div class="board-row">
+        <span class="board-bar"></span>
+        <span class="board-icon">🏢</span>
+        <span class="board-name">Properties for Rent</span>
+        <span class="board-tag">All Types</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust wrap">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-num mono">— 01</div>
+        <h3>Quality Properties</h3>
+        <p>Listings selected for genuine condition and value, not just quantity.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num mono">— 02</div>
+        <h3>Professional Service</h3>
+        <p>Clear communication from first call to signed contract.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num mono">— 03</div>
+        <h3>Trusted Deals</h3>
+        <p>Straightforward terms, so you always know where you stand.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="area wrap" id="area">
+    <div>
+      <div class="eyebrow" style="color:var(--maroon)">Coverage</div>
+      <h2>Doha &amp; Surrounding Areas</h2>
+      <p>Wherever you're looking to live or lease in Qatar's capital region, ZK Rehan Properties can help you find it — and help you understand exactly what you're getting.</p>
+    </div>
+    <svg class="skyline" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="400" height="180" fill="none"/>
+      <g fill="#8A1538" opacity="0.9">
+        <rect x="20" y="100" width="26" height="80"/>
+        <rect x="55" y="70" width="20" height="110"/>
+        <rect x="85" y="118" width="30" height="62"/>
+        <polygon points="130,60 150,60 150,180 130,180"/>
+        <polygon points="130,60 140,30 150,60"/>
+        <rect x="160" y="90" width="24" height="90"/>
+        <rect x="192" y="50" width="18" height="130"/>
+        <rect x="218" y="105" width="34" height="75"/>
+        <rect x="260" y="75" width="20" height="105"/>
+        <polygon points="288,45 306,45 306,180 288,180"/>
+        <circle cx="297" cy="30" r="8"/>
+        <rect x="316" y="95" width="24" height="85"/>
+        <rect x="348" y="65" width="18" height="115"/>
+        <rect x="374" y="112" width="24" height="68"/>
+      </g>
+      <rect x="0" y="178" width="400" height="2" fill="#A6822C"/>
+    </svg>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
+      <div class="eyebrow">Get in touch</div>
+      <h2>Helping you find the right property.</h2>
+      <div class="phone-plate">
+        <span class="who mono">MR. REHAN</span>
+        <span class="num">7776 8907</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/97477768907" target="_blank" rel="noopener">WhatsApp Now</a>
+        <a class="btn btn-ghost" href="tel:+97477768907">Call Now</a>
+        <a class="btn btn-ghost" href="https://facebook.com/ZKRehanProperties" target="_blank" rel="noopener">Visit our Facebook Page</a>
+      </div>
+      <div class="foot-line">
+        <span>ZK REHAN PROPERTIES — DOHA, QATAR</span>
+        <span>APARTMENTS · VILLAS · COMMERCIAL · STAFF ACCOMMODATION</span>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
